@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="description" content="NEBULA DRIFT — 游戏开始界面（可交互原型）" />
+  <title>NEBULA DRIFT — 开始界面</title>
+
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" />
+
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/start-screen.css" />
+  <link rel="stylesheet" href="css/modal.css" />
+</head>
+<body>
+  <!-- 星空 / 星云背景 -->
+  <canvas id="bg" class="bg-canvas" aria-hidden="true"></canvas>
+  <div class="fx-vignette" aria-hidden="true"></div>
+  <div class="fx-scanlines" data-fx="scanlines" aria-hidden="true"></div>
+
+  <!-- 四角 HUD 边框 -->
+  <div class="hud-frame" aria-hidden="true">
+    <span class="hud-frame__corner hud-frame__corner--tl"></span>
+    <span class="hud-frame__corner hud-frame__corner--tr"></span>
+    <span class="hud-frame__corner hud-frame__corner--bl"></span>
+    <span class="hud-frame__corner hud-frame__corner--br"></span>
+  </div>
+
+  <!-- 启动加载层 -->
+  <div class="boot" id="boot" role="status" aria-live="polite">
+    <div class="boot__inner">
+      <p class="boot__label" id="boot-label">INITIALIZING CORE…</p>
+      <div class="boot__bar"><span class="boot__fill" id="boot-fill"></span></div>
+      <p class="boot__pct"><span id="boot-pct">0</span>%</p>
+    </div>
+  </div>
+
+  <main class="screen" id="screen" aria-labelledby="game-title">
+    <div class="screen__grid">
+
+      <!-- 品牌区 -->
+      <header class="brand">
+        <p class="brand__eyebrow">
+          <span class="dot" aria-hidden="true"></span>
+          SECTOR 07 <span class="sep">//</span> DEEP FIELD
+        </p>
+
+        <h1 class="brand__title" id="game-title" data-text="NEBULA DRIFT">NEBULA DRIFT</h1>
+
+        <p class="brand__sub">
+          在坍缩的星云里，找回你丢失的那一半航线。
+        </p>
+
+        <dl class="brand__meta">
+          <div><dt>BUILD</dt><dd id="build-id">0.1.0-nightly</dd></div>
+          <div><dt>PILOT</dt><dd>GUEST</dd></div>
+          <div><dt>SAVE</dt><dd id="save-state">EMPTY</dd></div>
+        </dl>
+      </header>
+
+      <!-- 主菜单 -->
+      <nav class="menu" aria-label="主菜单">
+        <ul class="menu__list" id="menu-list">
+          <li>
+            <button class="menu__item" type="button" data-action="start" data-label="START">
+              <span class="menu__idx">01</span>
+              <span class="menu__text">开始游戏</span>
+              <span class="menu__en">START</span>
+            </button>
+          </li>
+          <li>
+            <button class="menu__item" type="button" data-action="continue" data-label="CONTINUE" disabled>
+              <span class="menu__idx">02</span>
+              <span class="menu__text">继续游戏</span>
+              <span class="menu__en">CONTINUE</span>
+            </button>
+          </li>
+          <li>
+            <button class="menu__item" type="button" data-action="saves" data-label="SAVES">
+              <span class="menu__idx">03</span>
+              <span class="menu__text">存档</span>
+              <span class="menu__en">SAVES</span>
+            </button>
+          </li>
+          <li>
+            <button class="menu__item" type="button" data-action="settings" data-label="SETTINGS">
+              <span class="menu__idx">04</span>
+              <span class="menu__text">设置</span>
+              <span class="menu__en">SETTINGS</span>
+            </button>
+          </li>
+          <li>
+            <button class="menu__item" type="button" data-action="credits" data-label="CREDITS">
+              <span class="menu__idx">05</span>
+              <span class="menu__text">制作名单</span>
+              <span class="menu__en">CREDITS</span>
+            </button>
+          </li>
+          <li>
+            <button class="menu__item" type="button" data-action="quit" data-label="QUIT">
+              <span class="menu__idx">06</span>
+              <span class="menu__text">退出</span>
+              <span class="menu__en">QUIT</span>
+            </button>
+          </li>
+        </ul>
+
+        <p class="menu__hint">
+          <kbd>↑</kbd><kbd>↓</kbd> 选择 <span class="sep">/</span> <kbd>Enter</kbd> 确认
+        </p>
+      </nav>
+
+    </div>
+
+    <!-- 底部状态条 -->
+    <footer class="statusbar">
+      <span class="statusbar__item"><i class="led" aria-hidden="true"></i>LINK STABLE</span>
+      <span class="statusbar__item">FPS <b id="fps">--</b></span>
+      <span class="statusbar__item statusbar__clock" id="clock">--:--:--</span>
+      <span class="statusbar__item statusbar__ver">v<span id="ver">0.1.0</span></span>
+    </footer>
+  </main>
+
+  <!-- 设置 -->
+  <dialog class="panel" id="dlg-settings" aria-labelledby="dlg-settings-title">
+    <form method="dialog" class="panel__form">
+      <header class="panel__head">
+        <h2 class="panel__title" id="dlg-settings-title">设置 <span>SETTINGS</span></h2>
+        <button class="panel__close" value="close" aria-label="关闭设置">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </header>
+
+      <div class="field">
+        <div class="field__row"><label for="vol-bgm">背景音乐</label><output id="out-bgm">60%</output></div>
+        <input id="vol-bgm" type="range" min="0" max="100" step="1" value="60" />
+      </div>
+
+      <div class="field">
+        <div class="field__row"><label for="vol-sfx">音效</label><output id="out-sfx">80%</output></div>
+        <input id="vol-sfx" type="range" min="0" max="100" step="1" value="80" />
+      </div>
+
+      <div class="field field--switch">
+        <div>
+          <label for="opt-motion">动态效果</label>
+          <p class="field__help">关闭后星空静止，减少眩晕与耗电。</p>
+        </div>
+        <input id="opt-motion" type="checkbox" role="switch" checked />
+      </div>
+
+      <div class="field field--switch">
+        <div>
+          <label for="opt-scan">扫描线滤镜</label>
+          <p class="field__help">复古 HUD 质感，可单独关闭。</p>
+        </div>
+        <input id="opt-scan" type="checkbox" role="switch" checked />
+      </div>
+
+      <footer class="panel__foot">
+        <button class="btn btn--ghost" type="button" id="btn-reset">恢复默认</button>
+        <button class="btn btn--primary" value="close">完成</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- 制作名单 -->
+  <dialog class="panel" id="dlg-credits" aria-labelledby="dlg-credits-title">
+    <form method="dialog" class="panel__form">
+      <header class="panel__head">
+        <h2 class="panel__title" id="dlg-credits-title">制作名单 <span>CREDITS</span></h2>
+        <button class="panel__close" value="close" aria-label="关闭制作名单">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </header>
+
+      <dl class="credits">
+        <div><dt>设计 / 程序</dt><dd>YOUR NAME</dd></div>
+        <div><dt>美术</dt><dd>TBD</dd></div>
+        <div><dt>音频</dt><dd>TBD</dd></div>
+        <div><dt>引擎</dt><dd>Vanilla HTML / Canvas</dd></div>
+      </dl>
+
+      <footer class="panel__foot">
+        <button class="btn btn--primary" value="close">返回</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- 存档 -->
+  <dialog class="panel" id="dlg-saves" aria-labelledby="dlg-saves-title">
+    <form method="dialog" class="panel__form">
+      <header class="panel__head">
+        <h2 class="panel__title" id="dlg-saves-title">存档 <span>SAVES</span></h2>
+        <button class="panel__close" value="close" aria-label="关闭存档">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </header>
+
+      <div class="slots" id="slot-list"><!-- 由 js/save-ui.js 渲染 --></div>
+
+      <p class="slots__note" id="slot-note">存档保存在本机浏览器，清理站点数据会一并删除。</p>
+
+      <footer class="panel__foot">
+        <button class="btn btn--ghost" type="button" id="btn-clear-all">全部删除</button>
+        <button class="btn btn--primary" value="close">关闭</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <!-- 轻提示 -->
+  <div class="toast" id="toast" role="status" aria-live="polite" popover="manual"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
