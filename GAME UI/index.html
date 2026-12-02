@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>蛊道芳媛｜C++ 后端版</title>
+<style>
+  :root {
+    --bg:#0f1418; --panel:#1b232b; --panel2:#253039;
+    --text:#e8eef2; --muted:#9aa9b4; --gold:#d9b56a;
+    --blue:#45a8ca; --green:#49b379; --red:#ca5555;
+  }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; min-height:100vh; color:var(--text);
+    background:
+      radial-gradient(circle at 15% 20%, #24333e 0, transparent 28%),
+      radial-gradient(circle at 85% 15%, #342a30 0, transparent 25%),
+      var(--bg);
+    font-family:"Microsoft YaHei","PingFang SC",sans-serif;
+  }
+  .wrap { width:min(1120px,100%); margin:0 auto; padding:24px 18px 36px; }
+  header { display:flex; align-items:flex-end; justify-content:space-between; gap:18px; margin-bottom:18px; flex-wrap:wrap; }
+  .title-box h1 { margin:0; font-size:clamp(26px,5vw,48px); letter-spacing:3px; color:var(--gold); }
+  .title-box p { margin:7px 0 0; color:var(--muted); }
+  .status { display:flex; gap:10px; flex-wrap:wrap; }
+  .chip { min-width:92px; padding:8px 12px; border:1px solid rgba(255,255,255,.12); border-radius:8px;
+          background:rgba(23,31,38,.88); text-align:center; }
+  .chip b { display:block; color:var(--gold); font-size:18px; }
+  .chip span { color:var(--muted); font-size:12px; }
+  .game { display:grid; grid-template-columns:310px 1fr; gap:18px; }
+  .panel { background:rgba(27,35,43,.93); border:1px solid rgba(255,255,255,.1); border-radius:14px;
+           box-shadow:0 14px 36px rgba(0,0,0,.24); }
+  .sidebar,.stage { padding:18px; }
+  .stat-row { margin:0 0 13px; }
+  .stat-row label { display:flex; justify-content:space-between; margin-bottom:5px; color:var(--muted); font-size:13px; }
+  .bar { height:12px; overflow:hidden; border-radius:999px; background:#0d1216; border:1px solid rgba(255,255,255,.08); }
+  .bar i { display:block; height:100%; width:0; transition:width .25s ease; }
+  .hp i { background:linear-gradient(90deg,#a74040,var(--red)); }
+  .mp i { background:linear-gradient(90deg,#27708f,var(--blue)); }
+  .exp i { background:linear-gradient(90deg,#397f58,var(--green)); }
+  .section-title { margin:20px 0 10px; color:var(--gold); font-size:15px; letter-spacing:1px; }
+  .item-list { display:grid; gap:8px; }
+  .item { padding:9px 11px; border-radius:8px; background:var(--panel2); border:1px solid rgba(255,255,255,.07);
+          color:var(--muted); font-size:13px; }
+  .item strong { color:var(--text); }
+  .stage { min-height:680px; display:flex; flex-direction:column; }
+  .stage-head { display:flex; align-items:center; justify-content:space-between; gap:12px;
+                padding-bottom:12px; border-bottom:1px solid rgba(255,255,255,.09); margin-bottom:16px; flex-wrap:wrap; }
+  .chapter { color:var(--muted); font-size:13px; }
+  .chapter b { color:var(--text); font-size:17px; margin-right:8px; }
+  .tools { display:flex; gap:8px; }
+  .reset,.save { background:transparent; border:1px solid rgba(255,255,255,.2); color:var(--muted);
+                 border-radius:8px; padding:7px 12px; cursor:pointer; }
+  .reset:hover,.save:hover { color:var(--gold); border-color:var(--gold); }
+  .scene { flex:1; display:flex; flex-direction:column; gap:16px; }
+  .scene-card { padding:22px; border-radius:12px;
+                background:linear-gradient(135deg,rgba(36,47,56,.95),rgba(26,34,41,.95));
+                border:1px solid rgba(255,255,255,.08); }
+  .scene-card h2 { margin:0 0 10px; font-size:28px; }
+  .scene-card p { margin:0 0 16px; line-height:1.85; color:#c7d3db; }
+  .choices { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+  button.choice { padding:12px 14px; border:1px solid rgba(217,181,106,.28); border-radius:9px;
+                  background:linear-gradient(135deg,#2a3742,#202a33); color:var(--text); cursor:pointer;
+                  transition:.18s; font-size:14px; }
+  button.choice:hover:not(:disabled) { transform:translateY(-2px); border-color:var(--gold); }
+  button.choice:disabled { opacity:.42; cursor:not-allowed; }
+  .battle { display:grid; grid-template-columns:1fr 260px; gap:14px; }
+  .enemy-board,.action-board { padding:16px; border-radius:12px; background:rgba(21,29,35,.86);
+                               border:1px solid rgba(255,255,255,.08); }
+  .enemy-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+  .enemy-name { color:var(--red); font-size:21px; font-weight:700; }
+  .enemy-tag { color:var(--muted); font-size:12px; }
+  .enemy-art { height:130px; border-radius:10px; letter-spacing:8px; font-size:34px; margin-bottom:12px;
+               display:flex; align-items:center; justify-content:center; color:rgba(232,238,242,.38);
+               background:radial-gradient(circle at 50% 45%,rgba(202,85,85,.34),transparent 42%),
+                         linear-gradient(135deg,#242c34,#171d23);
+               border:1px solid rgba(255,255,255,.07); }
+  .action-board h3 { margin:0 0 10px; color:var(--gold); font-size:16px; }
+  .actions { display:grid; gap:8px; }
+  .log-box { height:180px; overflow:auto; padding:12px; border-radius:10px; background:#0e1418;
+             border:1px solid rgba(255,255,255,.08); font-size:13px; line-height:1.55; }
+  .log-box p { margin:0 0 6px; color:#b7c5ce; }
+  .log-box .good { color:#72d19d; }
+  .log-box .bad { color:#e17b7b; }
+  .log-box .info { color:#7fc5e3; }
+  .end-banner { padding:18px; border-radius:12px; border:1px solid rgba(255,255,255,.12);
+                background:linear-gradient(135deg,rgba(43,35,28,.96),rgba(26,31,36,.96)); }
+  .end-banner h3 { margin:0 0 8px; color:var(--gold); font-size:26px; }
+  .end-banner p { margin:0; line-height:1.8; color:#c8d4dc; }
+  .empty { color:var(--muted); font-size:13px; }
+  @media (max-width:880px) {
+    .game { grid-template-columns:1fr; }
+    .battle { grid-template-columns:1fr; }
+    .choices { grid-template-columns:1fr; }
+    .sidebar { order:2; }
+    .stage { min-height:auto; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="title-box">
+      <h1>蛊道芳媛</h1>
+      <p>第一副本：李家寨｜C++ 后端 + JSON 数据版</p>
+    </div>
+    <div class="status">
+      <div class="chip"><b id="topStone">0</b><span>元石</span></div>
+      <div class="chip"><b id="topStage">开窍前</b><span>阶段</span></div>
+      <div class="chip"><b id="topHp">70/70</b><span>精力</span></div>
+    </div>
+  </header>
+  <div class="game">
+    <aside class="panel sidebar">
+      <div class="stat-row">
+        <label><span>精力</span><span id="hpText">0/0</span></label>
+        <div class="bar hp"><i id="hpBar"></i></div>
+      </div>
+      <div class="stat-row">
+        <label><span>元海</span><span id="mpText">0/0</span></label>
+        <div class="bar mp"><i id="mpBar"></i></div>
+      </div>
+      <div class="stat-row">
+        <label><span>修为</span><span id="expText">0/100</span></label>
+        <div class="bar exp"><i id="expBar"></i></div>
+      </div>
+      <div class="section-title">基础属性</div>
+      <div class="item-list">
+        <div class="item">资质：<strong id="aptitudeText">未开窍</strong></div>
+        <div class="item">洞府：<strong id="homeText">未选择</strong></div>
+        <div class="item">蛊虫上限：<strong id="guLimit">8</strong></div>
+        <div class="item">护罩：<strong id="shieldText">0</strong></div>
+      </div>
+      <div class="section-title">已有蛊虫</div>
+      <div class="item-list" id="guList"><div class="empty">尚未炼蛊</div></div>
+      <div class="section-title">事件记录</div>
+      <div class="item-list">
+        <div class="item" id="event0">等待开窍……</div>
+        <div class="item" id="event1">学堂尚未进入</div>
+        <div class="item" id="event2">山寨生活继续</div>
+      </div>
+    </aside>
+    <section class="panel stage">
+      <div class="stage-head">
+        <div class="chapter">
+          <b id="chapterTitle">序章</b>
+          <span id="chapterDesc">主角：李芳媛</span>
+        </div>
+        <div class="tools">
+          <button class="save" id="btnSave">存档</button>
+          <button class="reset" id="btnReset">重新开始</button>
+        </div>
+      </div>
+      <div id="scene" class="scene"></div>
+    </section>
+  </div>
+</div>
+<!-- 关键改动一：内联的 const GU_TYPES / const ENEMIES / game 全部删掉，数值与规则都在 C++ 侧 -->
+<!-- 关键改动二：脚本外置，HTML 只留这一个 script 标签 -->
+<script src="app.js"></script>
+</body>
+</html>

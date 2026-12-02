@@ -1,0 +1,60 @@
+{
+  "chapter": "第二副本：青石山学院",
+  "start_scene": "gate",
+  "scenes": {
+    "gate": {
+      "title": "学院山门",
+      "text": "骨架场景：结构与第一副本完全一致，接第二副本时只需在此文件里继续加 scene，前端与后端代码均不改动。",
+      "choices": [
+        {
+          "id": "c1",
+          "label": "登记入院",
+          "next": "dorm",
+          "effects": {
+            "exp": 8,
+            "event": {
+              "slot": 1,
+              "text": "已在学院登记"
+            }
+          }
+        },
+        {
+          "id": "c2",
+          "label": "先去杂役房换蛊材",
+          "next": "dorm",
+          "effects": {
+            "stone": 6,
+            "event": {
+              "slot": 2,
+              "text": "杂役房换来六枚元石"
+            }
+          }
+        }
+      ]
+    },
+    "dorm": {
+      "title": "外门宿舍",
+      "text": "骨架场景：演示战斗场景在第二副本里的写法，敌人只要在 enemies.json 里新增 key 即可。",
+      "mini": "battle",
+      "battle": {
+        "enemy": "cousin",
+        "win": "end_second",
+        "lose": "end_second",
+        "reward": {
+          "exp": 20,
+          "stone": 8
+        }
+      }
+    },
+    "end_second": {
+      "title": "第二副本骨架结束",
+      "text": "在此继续扩写场景即可，服务端启动时会自动合并所有 data/scene_*.json。",
+      "mini": "end",
+      "end": {
+        "kind": "win",
+        "title": "骨架可用",
+        "text": "加副本 = 加一个 JSON 配置文件。"
+      }
+    }
+  }
+}

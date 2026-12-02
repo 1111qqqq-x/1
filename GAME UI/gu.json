@@ -1,0 +1,34 @@
+{
+  "stoneBee": {
+    "name": "石纹蜂",
+    "cost": 8,
+    "damage": [
+      11,
+      18
+    ],
+    "desc": "消耗8元海，发动一次稳定攻击。"
+  },
+  "jadeShield": {
+    "name": "碧甲蛊",
+    "cost": 7,
+    "shield": [
+      9,
+      15
+    ],
+    "desc": "消耗7元海，凝聚护罩抵挡伤害。"
+  },
+  "bloodLeech": {
+    "name": "赤血蛊",
+    "cost": 10,
+    "damage": [
+      8,
+      14
+    ],
+    "heal": [
+      6,
+      11
+    ],
+    "desc": "消耗10元海，攻击并回复部分精力。"
+  },
+  "note": "damage/shield/heal 均为闭区间 [最小值, 最大值]，由 C++ 侧随机取值；cost 为元海消耗。"
+}

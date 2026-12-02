@@ -1,0 +1,21 @@
+{
+  "youngMaster": {
+    "name": "李家少爷",
+    "hp": 58,
+    "attack": [
+      7,
+      12
+    ],
+    "art": "少爷"
+  },
+  "cousin": {
+    "name": "李青石",
+    "hp": 105,
+    "attack": [
+      9,
+      17
+    ],
+    "art": "青石"
+  },
+  "note": "attack 为敌方单次反击的闭区间；hp 同时作为 max_hp 初值。"
+}

@@ -1,0 +1,322 @@
+{
+  "chapter": "第一副本：李家寨",
+  "start_scene": "intro",
+  "scenes": {
+    "intro": {
+      "title": "开窍前夜",
+      "text": "青石山的雾还没散，李芳媛跪在祠堂前，掌心那只石纹蜂微微发烫。族里明早就要定下开窍的名额，走哪条路，今夜就得选。",
+      "choices": [
+        {
+          "id": "c1",
+          "label": "入山寨学堂，走正路",
+          "next": "school",
+          "effects": {
+            "exp": 10,
+            "aptitude": "中上资质",
+            "event": {
+              "slot": 1,
+              "text": "已入山寨学堂"
+            }
+          }
+        },
+        {
+          "id": "c2",
+          "label": "先偷偷炼蛊",
+          "next": "gu_room",
+          "effects": {
+            "exp": 6,
+            "add_gu": "jadeShield",
+            "event": {
+              "slot": 0,
+              "text": "夜里偷偷炼成了碧甲蛊"
+            }
+          }
+        },
+        {
+          "id": "c3",
+          "label": "去后山找元石",
+          "next": "backhill",
+          "effects": {
+            "stone": 8,
+            "event": {
+              "slot": 2,
+              "text": "后山挖到八枚元石"
+            }
+          }
+        }
+      ]
+    },
+    "school": {
+      "title": "学堂讲蛊",
+      "text": "学堂里讲的是最粗浅的引气诀。先生敲着石板说，元海未满就先养壳，谁要是提前催蛊，轻则蚀脉，重则废掉这一身资质。",
+      "choices": [
+        {
+          "id": "c1",
+          "label": "专心听讲，稳扎稳打",
+          "next": "duel_01",
+          "effects": {
+            "exp": 14,
+            "max_mp": 56,
+            "mp": 56,
+            "event": {
+              "slot": 1,
+              "text": "引气入海，元海初开"
+            }
+          }
+        },
+        {
+          "id": "c2",
+          "label": "偷偷炼化碧甲蛊",
+          "next": "duel_01",
+          "effects": {
+            "exp": 8,
+            "add_gu": "jadeShield",
+            "mp": 48,
+            "max_mp": 48,
+            "event": {
+              "slot": 1,
+              "text": "课上偷炼，成了碧甲蛊"
+            }
+          }
+        },
+        {
+          "id": "c3",
+          "label": "用元石换一卷残谱",
+          "next": "duel_01",
+          "effects": {
+            "stone": -6,
+            "exp": 20,
+            "add_gu": "bloodLeech",
+            "event": {
+              "slot": 1,
+              "text": "以元石换得赤血蛊残谱，顺通脉一回"
+            },
+            "max_mp": 48,
+            "mp": 48
+          }
+        }
+      ]
+    },
+    "gu_room": {
+      "title": "柴房炼蛊",
+      "text": "柴房里堆着去年剩下的蜂茧。你把石纹蜂按在茧上，掌心一阵抽痛——炼蛊这一步，成与不成，全看能不能撑住第一口反噬。",
+      "choices": [
+        {
+          "id": "c1",
+          "label": "硬撑住反噬",
+          "next": "duel_01",
+          "effects": {
+            "hp": -8,
+            "exp": 18,
+            "add_gu": "jadeShield",
+            "gu_limit": 1,
+            "event": {
+              "slot": 0,
+              "text": "硬扛反噬，炼成碧甲蛊"
+            },
+            "max_mp": 48,
+            "mp": 48
+          }
+        },
+        {
+          "id": "c2",
+          "label": "收手，改练引气诀",
+          "next": "duel_01",
+          "effects": {
+            "exp": 10,
+            "max_mp": 44,
+            "mp": 44,
+            "event": {
+              "slot": 0,
+              "text": "收手练诀，元海初开"
+            }
+          }
+        },
+        {
+          "id": "c3",
+          "label": "取用祠堂的元石催蛊",
+          "next": "duel_01",
+          "effects": {
+            "stone": 12,
+            "exp": 12,
+            "add_gu": "bloodLeech",
+            "event": {
+              "slot": 0,
+              "text": "动了祠堂元石，炼出赤血蛊"
+            },
+            "max_mp": 48,
+            "mp": 48
+          }
+        }
+      ]
+    },
+    "backhill": {
+      "title": "后山元石脉",
+      "text": "后山的碎石下有细弱的灵光在跳。挖得深，元石就多；但洞里那道影子已经盯上你了。",
+      "choices": [
+        {
+          "id": "c1",
+          "label": "深挖一层",
+          "next": "duel_01",
+          "effects": {
+            "stone": 16,
+            "hp": -6,
+            "exp": 10,
+            "event": {
+              "slot": 2,
+              "text": "深挖一层得元石十六枚，脉眼里顺引一轮气"
+            },
+            "max_mp": 48,
+            "mp": 48
+          }
+        },
+        {
+          "id": "c2",
+          "label": "见好就收",
+          "next": "duel_01",
+          "effects": {
+            "stone": 6,
+            "exp": 8,
+            "event": {
+              "slot": 2,
+              "text": "见好就收，安然回寨"
+            },
+            "max_mp": 44,
+            "mp": 44
+          }
+        },
+        {
+          "id": "c3",
+          "label": "顺着影子追进去",
+          "next": "duel_01",
+          "effects": {
+            "exp": 16,
+            "add_gu": "jadeShield",
+            "aptitude": "中上资质",
+            "event": {
+              "slot": 2,
+              "text": "追进石缝，反得一枚碧甲蛊种"
+            },
+            "max_mp": 48,
+            "mp": 48
+          }
+        }
+      ]
+    },
+    "duel_01": {
+      "title": "少爷拦路",
+      "text": "巷口被李家少爷带人堵住了。他的元海波动已经压过来，今日若不接这一手，往后在寨里就没有立锥之地。",
+      "mini": "battle",
+      "battle": {
+        "enemy": "youngMaster",
+        "win": "after_duel",
+        "lose": "end_fail",
+        "reward": {
+          "exp": 30,
+          "stone": 12,
+          "event": {
+            "slot": 1,
+            "text": "击败了李家少爷"
+          }
+        }
+      }
+    },
+    "after_duel": {
+      "title": "寨众侧目",
+      "text": "少爷被人扶走，围观的族人看向你的眼神变了。族长留下一句话：三日后，青石山学院来收徒。",
+      "choices": [
+        {
+          "id": "c1",
+          "label": "回屋闭关，冲击开窍",
+          "next": "cousin_duel",
+          "effects": {
+            "exp": 26,
+            "max_mp": 88,
+            "mp": 88,
+            "stage": "开窍",
+            "event": {
+              "slot": 0,
+              "text": "闭关一夜，踏入围墙开窍"
+            },
+            "max_hp": 100,
+            "hp": 100
+          }
+        },
+        {
+          "id": "c2",
+          "label": "先去集市补齐蛊材",
+          "next": "cousin_duel",
+          "effects": {
+            "stone": -10,
+            "add_gu": "bloodLeech",
+            "gu_limit": 1,
+            "exp": 12,
+            "event": {
+              "slot": 2,
+              "text": "集市补齐蛊材，蛊虫上限加一"
+            },
+            "max_hp": 96,
+            "hp": 96,
+            "max_mp": 84,
+            "mp": 84
+          }
+        },
+        {
+          "id": "c3",
+          "label": "选定洞府再作打算",
+          "next": "cousin_duel",
+          "effects": {
+            "home": "李家寨·南坡石室",
+            "exp": 10,
+            "event": {
+              "slot": 2,
+              "text": "已选定南坡石室为洞府"
+            },
+            "max_hp": 94,
+            "hp": 94,
+            "max_mp": 76,
+            "mp": 76
+          }
+        }
+      ]
+    },
+    "cousin_duel": {
+      "title": "李青石的考验",
+      "text": "族中同辈第一人的李青石站在演武场中央，手里那柄铁尺没有收。他说，赢了我，学院的名额就是你的。",
+      "mini": "battle",
+      "battle": {
+        "enemy": "cousin",
+        "win": "end_first",
+        "lose": "end_fail",
+        "reward": {
+          "exp": 40,
+          "stone": 20,
+          "event": {
+            "slot": 1,
+            "text": "胜了李青石，拿到学院名额"
+          }
+        }
+      }
+    },
+    "end_first": {
+      "title": "第一副本终：入学院",
+      "text": "三日后，你随学院的牛车出了山口。掌心的蛊虫安静下来，属于青石山学院的那一页，才刚翻开。",
+      "mini": "end",
+      "end": {
+        "kind": "win",
+        "title": "第一副本通关",
+        "text": "资质、洞府与蛊虫配置已写入存档，第二副本沿用同一套 state。"
+      }
+    },
+    "end_fail": {
+      "title": "第一副本终：折在寨里",
+      "text": "这一局输了，名额落到别人头上。你在祠堂跪到天亮，掌心的蛊虫凉了下去。",
+      "mini": "end",
+      "end": {
+        "kind": "lose",
+        "title": "第一副本失败",
+        "text": "点击「重新开始」重新开局，服务端会下发一份全新的 state。"
+      }
+    }
+  }
+}
